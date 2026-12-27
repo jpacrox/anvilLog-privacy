@@ -194,7 +194,7 @@
                 <div class="brand-name">anvilLog</div>
             </div>
             <h1>Privacy Policy</h1>
-            <div class="effective-date">Last Updated: September 19, 2026</div>
+            <div class="effective-date">Last Updated: December 22, 2026</div>
         </header>
 
         <main>
@@ -204,33 +204,27 @@
                     Privacy First Commitment
                 </h3>
                 <p>
-                    <strong>anvilLog</strong> is designed from the ground up with respect for your personal privacy. We do not sell your personal data, we do not track you across other apps or websites, and we never use your health or workout data for advertising. Your workout logs stay securely on your device and in your personal private Apple iCloud storage.
+                    <strong>anvilLog</strong> is designed from the ground up with respect for your personal privacy. We do not sell your personal data, we do not track you across other apps or websites, and we never use your health or workout data for advertising. Your workout logs and equipment setups remain stored locally on your device. Anvil Log v1.2.0 operates offline-first with no third-party tracking or remote workout servers.
                 </p>
             </div>
 
             <h2>1. Information We Collect and How We Use It</h2>
             <p>To provide workout tracking, progressive overload calculations, and rest timers, anvilLog processes the following data:</p>
             <ul>
-                <li><strong>Workout Logs & Routine History:</strong> Exercises performed, weight lifted, sets, repetitions, RPE/RIR ratings, rest durations, and persistent exercise notes. This information is stored locally on your device using SwiftData and your personal iCloud account.</li>
-                <li><strong>Account Information (Sign in with Apple):</strong> If you choose to sign in using Sign in with Apple, we receive an Apple-generated unique user identifier and, if you permit, your name and email address. You may choose to hide your email using Apple's private email relay service. This information is used strictly to authenticate your account and sync your routines.</li>
+                <li><strong>Workout Logs &amp; Routine History (On-Device Only):</strong> Exercises performed, weight lifted, sets, repetitions, RPE/RIR ratings, rest durations, machine equipment setups, and readiness notes. In Anvil Log v1.2.0, this data is stored strictly locally on your device using SwiftData and is not automatically synced through iCloud.</li>
+                <li><strong>Account Information (Optional Sign in with Apple):</strong> If you choose to sign in using Sign in with Apple, Apple provides an app-scoped user identifier and, if you permit, your name and email address (or Apple's private email relay). This information is stored locally on your device solely to personalize your profile and does not sync routines across devices or to external servers.</li>
                 <li><strong>Guest Mode:</strong> You are not required to create an account or sign in to use anvilLog. You can choose "Continue as Guest" to track all workouts and use all calculators without providing any personal identification.</li>
             </ul>
 
-            <h2>2. Apple HealthKit Integration</h2>
-            <p>anvilLog integrates with Apple HealthKit to read and write relevant fitness metrics when you grant permission. You can enable, disable, or modify these permissions at any time in the iOS <em>Settings &gt; Health &gt; Data Access &amp; Devices &gt; anvilLog</em>.</p>
+            <h2>2. Apple HealthKit Status (Disabled in v1.2.0)</h2>
+            <p>In Anvil Log v1.2.0, Apple HealthKit integration is intentionally disabled and enforces fail-closed protection across the application.</p>
             
             <div class="highlight-box">
-                <p><strong>HealthKit Privacy Guarantee:</strong> In accordance with Apple Developer Review Guidelines, any data accessed from or written to Apple HealthKit is used solely to provide health, workout, and fitness tracking within anvilLog. We will <strong>never</strong> use HealthKit data for marketing, advertising, profiling, or sell it to data brokers, advertising platforms, or any third party.</p>
+                <p><strong>v1.2.0 Fail-Closed Disclosure:</strong> Anvil Log v1.2.0 does not request Apple Health permissions, does not read heart rate or other Apple Health data, and does not export workouts or active calories to Apple Health. Anvil Log <strong>never</strong> uses fitness or workout data for marketing, advertising, profiling, or sale to third parties.</p>
             </div>
 
-            <ul>
-                <li><strong>Workouts (Write):</strong> When you finish a workout, anvilLog saves a strength training workout session (<code>HKWorkoutActivityType.traditionalStrengthTraining</code>) to Apple Health, including start time, end time, and duration.</li>
-                <li><strong>Active Energy Burned (Write):</strong> anvilLog writes estimated active calories burned during your session to Apple Health.</li>
-                <li><strong>Heart Rate (Read):</strong> During an active workout session, anvilLog can read your real-time heart rate from your Apple Watch or compatible sensor to display it on your live workout screen.</li>
-            </ul>
-
-            <h2>3. Live Activities &amp; Dynamic Island</h2>
-            <p>anvilLog uses iOS ActivityKit to provide a real-time countdown rest timer on your Lock Screen and in the Dynamic Island between sets. This timer runs locally on your device and does not transmit any network or tracking data.</p>
+            <h2>3. Rest Timer &amp; Local Notifications</h2>
+            <p>anvilLog provides an in-app rest countdown timer and optional local completion notifications between sets. This timer runs locally on your device without iOS Live Activities or network tracking.</p>
 
             <h2>4. Third-Party Analytics &amp; Advertising</h2>
             <p>We believe in distraction-free training. anvilLog contains:</p>
@@ -241,7 +235,7 @@
             </ul>
 
             <h2>5. Data Storage, Backup, and Security</h2>
-            <p>Your workout history, custom routines, and personal records are stored locally on your device. If you use iCloud, your data is securely synchronized across your personal Apple devices using Apple's encrypted iCloud infrastructure. We do not maintain any independent, unencrypted databases of your personal workout logs.</p>
+            <p>Your workout history, custom routines, and personal records are stored strictly locally on your device using SwiftData. Anvil Log v1.2.0 does not operate remote servers or automatic iCloud database synchronization. You may export manual JSON backups or CSV workout history at any time in Settings.</p>
 
             <h2>6. Data Retention and Deletion</h2>
             <p>You have full control over your workout data:</p>
@@ -249,7 +243,7 @@
                 <li>You can delete individual sets, exercises, or past workout sessions at any time within the app.</li>
                 <li>You can sign out of your Apple ID account via the app's Settings page at any time.</li>
                 <li>Uninstalling anvilLog from your device removes all locally stored application data.</li>
-                <li>You can remove anvilLog workout logs from the Apple Health app at any time.</li>
+                <li>You can export a local JSON backup or CSV file at any time via <em>Settings &gt; Data Portability &amp; Backups</em>.</li>
             </ul>
 
             <h2>7. Children's Privacy</h2>
@@ -258,16 +252,16 @@
             <h2>8. Changes to This Privacy Policy</h2>
             <p>We may update our Privacy Policy from time to time as we introduce new features or conform to updated regulatory guidelines. Any changes will be posted on this page with an updated "Last Updated" date.</p>
 
-            <h2>9. Contact Us</h2>
-            <p>If you have any questions, feedback, or data privacy requests regarding this Privacy Policy or anvilLog, please reach out to us:</p>
+            <h2>9. Contact & Support</h2>
+            <p>If you have any questions, feedback, or support requests regarding anvilLog, please reach out to us:</p>
             <ul>
-                <li><strong>Developer / Support:</strong> <a href="mailto:support@anvillog.com">support@anvillog.com</a> (or your personal developer email)</li>
-                <li><strong>GitHub Repository:</strong> <a href="https://github.com" target="_blank" rel="noopener">GitHub Project Page</a></li>
+                <li><strong>Customer Support:</strong> <a href="mailto:jpacrox@gmail.com">jpacrox@gmail.com</a></li>
+                <li><strong>Support Portal:</strong> <a href="support.html">Anvil Log Help & FAQ</a></li>
             </ul>
         </main>
 
         <footer>
-            <div>&copy; 2026 anvilLog. All rights reserved.</div>
+            <div>&copy; 2026 anvilLog. All rights reserved. &bull; <a href="support.html" style="color: var(--accent-cyan); text-decoration: none;">Support</a></div>
             <div>Built for iOS 17.0+</div>
         </footer>
     </div>
